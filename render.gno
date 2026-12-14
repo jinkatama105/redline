@@ -31,7 +31,7 @@ func renderUnavailable(why string) string {
 	var b strings.Builder
 	b.WriteString("# " + doc.Title + "\n\n")
 	b.WriteString(why + "\n\n")
-	b.WriteString("[Back to " + doc.Title + "](/r/redline)\n")
+	b.WriteString("[Back to " + doc.Title + "](:/)\n")
 	return b.String()
 }
 
@@ -68,7 +68,7 @@ func renderHome() string {
 		b.WriteString("|:---------|---------:|----------:|---------:|:------|\n")
 		for i := len(doc.Proposals) - 1; i >= 0; i-- {
 			pr := doc.Proposals[i]
-			b.WriteString("| [" + strconv.Itoa(pr.ID) + "](/r/redline/proposal/" + strconv.Itoa(pr.ID) + ")")
+			b.WriteString("| [" + strconv.Itoa(pr.ID) + "](:/proposal/" + strconv.Itoa(pr.ID) + ")")
 			b.WriteString(" | " + strconv.Itoa(pr.BaseRev))
 			b.WriteString(" | " + strconv.Itoa(len(pr.Votes)))
 			b.WriteString(" | " + strconv.Itoa(doc.Threshold))
@@ -78,7 +78,7 @@ func renderHome() string {
 	}
 
 	b.WriteString("## Actions\n\n")
-	b.WriteString("- Read [revision history](/r/redline/history).\n")
+	b.WriteString("- Read [revision history](:/history).\n")
 	b.WriteString("- Any account can submit a replacement for revision " + strconv.Itoa(head.Number) + " with `Propose`.\n")
 	b.WriteString("- Maintainers can record one approval per open proposal with `Approve`.\n")
 	b.WriteString("- A maintainer can call `Merge` on an open proposal based on the current revision with at least ")
@@ -113,7 +113,7 @@ func renderProposal(p Proposal) string {
 	}
 	b.WriteString("\n\n")
 
-	b.WriteString("[Back to " + doc.Title + "](/r/redline) · Base revision " + strconv.Itoa(p.BaseRev))
+	b.WriteString("[Back to " + doc.Title + "](:/) · Base revision " + strconv.Itoa(p.BaseRev))
 	b.WriteString(" · Current revision " + strconv.Itoa(head.Number) + "\n\n")
 
 	if p.State == StateRejected {
@@ -129,7 +129,7 @@ func renderProposal(p Proposal) string {
 		renderClosedVotes(&b, p)
 	}
 
-	b.WriteString("\n[Revision history](/r/redline/history)\n")
+	b.WriteString("\n[Revision history](:/history)\n")
 	return b.String()
 }
 
@@ -139,7 +139,7 @@ func renderRejection(b *strings.Builder, p Proposal, d Decision) {
 	case ReasonBaseSuperseded:
 		b.WriteString("**Base revision superseded** · `" + ReasonBaseSuperseded + "`\n\n")
 		if p.ClosedFrom > 0 {
-			b.WriteString("[Proposal " + strconv.Itoa(p.ClosedFrom) + "](/r/redline/proposal/" +
+			b.WriteString("[Proposal " + strconv.Itoa(p.ClosedFrom) + "](:/proposal/" +
 				strconv.Itoa(p.ClosedFrom) + ") merged as revision " + strconv.Itoa(p.ClosedFromRev) + ". ")
 		}
 		b.WriteString("Proposal " + strconv.Itoa(p.ID) + " required revision " +
@@ -203,7 +203,7 @@ func renderClosedVotes(b *strings.Builder, p Proposal) {
 	writeVoteRows(b, p, "No vote")
 	b.WriteString("\nProposal " + strconv.Itoa(p.ID) + " is closed.")
 	if p.State == StateRejected {
-		b.WriteString(" To request this change again, review the [current document](/r/redline) and submit a new `Propose` transaction.")
+		b.WriteString(" To request this change again, review the [current document](:/) and submit a new `Propose` transaction.")
 	}
 	b.WriteString("\n")
 }
@@ -233,7 +233,7 @@ func renderHistory() string {
 	var b strings.Builder
 	head, ok := headRevision()
 	b.WriteString("# " + doc.Title + " / Revision history\n\n")
-	b.WriteString("[Back to " + doc.Title + "](/r/redline)")
+	b.WriteString("[Back to " + doc.Title + "](:/)")
 	if ok {
 		b.WriteString(" · **Current revision " + strconv.Itoa(head.Number) + "**")
 	}
@@ -248,13 +248,13 @@ func renderHistory() string {
 		b.WriteString(" | " + r.Action)
 		b.WriteString(" | `" + cell(r.ByAlias) + "`")
 		if r.FromProposal > 0 {
-			b.WriteString(" | [" + strconv.Itoa(r.FromProposal) + "](/r/redline/proposal/" +
+			b.WriteString(" | [" + strconv.Itoa(r.FromProposal) + "](:/proposal/" +
 				strconv.Itoa(r.FromProposal) + ")")
 			b.WriteString(" | `" + cell(r.ProposedAlias) + "` |\n")
 		} else {
 			b.WriteString(" | - | - |\n")
 		}
 	}
-	b.WriteString("\n[Document and proposals](/r/redline)\n")
+	b.WriteString("\n[Document and proposals](:/)\n")
 	return b.String()
 }

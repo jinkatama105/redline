@@ -193,6 +193,8 @@ func Create(cur realm, title, body string) {
 		doc.Title = title
 	}
 	doc.Maintainers = []Maintainer{{Addr: caller, Alias: "creator"}}
+	// One maintainer means the threshold must be one, or no merge could ever pass.
+	doc.Threshold = 1
 	doc.Revisions = []Revision{{
 		Number: 1, Body: body, Applied: time.Now().Unix(),
 		By: caller, ByAlias: "creator", Action: "Create",
