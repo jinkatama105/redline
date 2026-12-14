@@ -1,0 +1,15 @@
+# Gno build artifacts
+*.json
+*.log
+gnoland-data/
+gno.land/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
